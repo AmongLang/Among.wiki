@@ -34,7 +34,7 @@ Of course, using both is also allowed.
 {
   Name: John Doe,
   Age: 42
-  , Sex: Male // This is also valid, but please don't actually write this 😛
+  , Gender: Male // This is also valid, but please don't actually write this 😛
 }
 ```
 
@@ -209,4 +209,67 @@ name
 }
 ```
 
+# Comments
+
+A comment is a part of a script excluded from compilation. Presence of comment does not make a difference in resulting data.
+
+Line comments are denoted with `//`. Line comments mark residing line as comment, starting from `//` to end of the line.
+
+```
+{  // This is object
+  P1: Property 1  // This is property
+}
+```
+
+Block comments are opened with `/*`. It marks any line of code starting from `/*` to `*/`.
+
+```
+/*
+This is block comment
+Code written here won't get compiled
+{
+  Name: John Doe
+}
+*/
+
+{
+  Name: Jane Doe
+}
+```
+
+One interesting application with comments is using escape sequence. Although it is not read as literal, it can be used to skip newlines and block closures.
+
+```
+// Two-line comments, or something\
+I don't have any suitable name to describe this
+
+/* Escaping block closure \*/
+You can also do it like this *\/
+The comment gets closed in this line */
+```
+
 # Root
+
+Root is a starting point of all Among source file. It can have one or more values.
+
+```
+{
+  Name: John Doe
+  Age: 42
+}
+Alphabets [ A, B, C, D, E ]
+"The G is silent."
+```
+
+If primitive is defined in root, it must be denoted with quotation marks (`"` or `'`). This is to avoid possible inconsistency or ambiguity.
+
+Separation between each value is unnecessary. Go nuts I guess.
+
+```
+{Name:John Doe,Age:42}Alphabets[A,B,C,D,E]"The G is silent."
+```
+
+Along with values, root can have **top-level statements**. Types of top hevel statements include:
+* Macro Definition.
+* Operator/Keyword Definition.
+* `use` Statement.
