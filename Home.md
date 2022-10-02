@@ -1,1 +1,10 @@
-Welcome to the Among wiki!
+Welcome to Among Documentation! This page explains all features of Among data expression format, as well as the library written in Java.
+
+# The Language Manual
+1. Basic Data Types
+2. Macro
+3. Operators and Keywords
+4. Use Statement
+
+# The Library Manual
+Comming Soon(tm)
