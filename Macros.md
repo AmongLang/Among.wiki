@@ -192,9 +192,9 @@ It is impossible to "overload" the macro; one signature cannot have two or more 
 
 # Re-defining and Un-defining
 
-If macros are defined using `macro` statement, and previously defined macro with the same signature are present, the newly defined one will overwrite the other.
+If a macro is defined with the same signature as previously defined one, the newly defined one will overwrite the other.
 
-Just removing the macro definition is done by `undef` statement.
+Removing the macro definition can be done by `undef` statement.
 
 ```
 macro m(a): Macro [ $a ]
@@ -203,7 +203,7 @@ undef macro m()
 m(a)  // m [ a ]
 ```
 
-Notice the lack of values and parameters - they are not a part of the signature.
+Note the lack of values and parameters - they are not a part of the signature.
 
 Other types of macro can be un-defined by similar way.
 
