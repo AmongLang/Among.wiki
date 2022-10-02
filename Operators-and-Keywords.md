@@ -4,18 +4,18 @@ Buckle up. It's going to get a bit 'programmatic'.
 
 # What's Operator?
 
-An Operator is a symbol denothing some kind of operation, like + to addition, - to subtraction and so on. A Keyword means similar thing in this context, but it's whole word rather than a symbol (like `not`, `and` or something). The difference between operator and keyword becomes null after it is fully parsed("tokenized", to be exact), and have no meaningful differences afterwards.
+An Operator is a symbol denothing some kind of operation: like + to addition, - to subtraction and so on. A Keyword means similar thing in this context, but it's a whole word rather than a symbol (like `not`, `and` or something). The difference between operator and keyword becomes null after it is fully parsed("tokenized", to be exact), and have no meaningful differences afterwards.
 
 # Defining Operator
 
-Operators and Keywords can be defined with `operator` and `keyword` statement, respectively.
+An Operator or Keyword can be defined with `operator` and `keyword` statement respectively.
 
 ```
 operator + as binary
 keyword not as prefix
 ```
 
-Once defined, it can be used inside Operations.
+Once defined, they can be used inside Operations.
 
 ```
 (a + b)  // Using binary operator
