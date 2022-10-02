@@ -1,6 +1,6 @@
 The syntax for basic data types in Among is similar to that of JSON. In fact, not only being similar, Among is syntactic superset of JSON: any valid JSON script describes identical data as Among script.
 
-I do not expect anyone reading this to be entirely unacquainted on JSON, so this documentation will only briefly touch on the core idea.
+I do not expect anyone reading this to be entirely unacquainted on JSON, so this documentation will only be briefly touching on the core idea.
 
 # Among Values
 
