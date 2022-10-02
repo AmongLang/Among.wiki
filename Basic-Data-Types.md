@@ -62,7 +62,7 @@ Like in Objects, the elements can be divided with either line breaks or `,`.
 
 ## Operations
 
-Operations are an alternative syntax for describing Lists. It shares the same property with List - they both describe an ordered list of values. Unlike List, each value in Operation is called a term.
+Operations are an alternative syntax for describing Lists. It shares the same property with List - they both describe an ordered list of values. Each value in Operation is called a term, as opposed to elements in List.
 
 Operations are denoted using parenthesis (`()`).
 
@@ -72,6 +72,10 @@ Operations are denoted using parenthesis (`()`).
   Doe
 )
 ```
+
+As mentioned, Operations are just an *alternative syntax* for List. All Operations are converted into Lists during compilation, and have no differences afterwards.
+
+It means a majority of Operations can be written using List. For example, the data above is identical to that of the first example of List.
 
 Operations have multiple differences compared to lists:
 * Each term in operation must be separated using `,`. Line breaks do not count.
@@ -83,7 +87,7 @@ Operations have multiple differences compared to lists:
   ```
   ( John Doe )
   ```
-  It will be read as two terms with each "John" and "Doe" as value, and then throw an error because these terms weren't divided using `,`.
+  It will be read as two terms with each "John" and "Doe" as value, and then throw an error because these terms weren't divided with `,`.
 * Unary(single-term) operations will be collapsed into its child element. For example, the code below,
   ```
   ( 42 )
