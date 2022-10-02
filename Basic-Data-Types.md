@@ -84,7 +84,7 @@ Operations have multiple differences compared to lists:
   ( John Doe )
   ```
   It will be read as two terms with each "John" and "Doe" as value, and then throw an error because these terms weren't divided using `,`.
-* Single-element operations will be collapsed into its child element. For example, the code below,
+* Unary(single-term) operations will be collapsed into its child element. For example, the code below,
   ```
   ( 42 )
   ```
@@ -97,7 +97,15 @@ Operations have multiple differences compared to lists:
   (((((42)))))  // It's just 42
   ```
 
-  Operations are certainly a strange one. You might wonder why they are even called operations. If they are just an alternative syntax for lists, why not use lists? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called Operators and Keywords. It's so complicated that we decided to made an entire page for them. If you are reading this first time, don't worry. It'll show up again later.
+  Keep in mind only single-term operations are affected.
+
+  ```
+  ()  // []
+  (A)  // A
+  (A, B)  // [A, B]
+  ```
+
+Operations are certainly a strange one. You might wonder why they are even called operations. If they are just an alternative syntax for lists, why not use lists? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called Operators and Keywords. It's so complicated that we decided to made an entire page for them. If you are reading this first time, don't worry. It'll show up again later.
 
 ## Primitives
 
@@ -117,16 +125,88 @@ John Doe
 'John Doe'
 ```
 
-### Escapes
+### Escape Sequences
 
-Some characters cannot be used in unquoted primitives, notably `,`, `{`, `}`, `(`, `)`, `t` and `]`. Line breaks also cannot be used. In Operations, you can't even use whitespaces.
+Some characters cannot be used in unquoted primitives, notably `,`, `{`, `}`, `(`, `)`, `[` and `]`. Line breaks also cannot be used. In Operations, you can't even use whitespaces.
 
 Quoted primitives can solve these issues, but they introduces a new unusable character - The quote itself.
 
-Todo
+Using backspace, you can solve the problem on both scenario.
+
+```
+And I think to myself\, \"What a wonderful world!\"
+"And I think to myself, \”What a wonderful world!\""
+// Bear in mind that this example has a way to write it without using escapes
+'And I think to myself, "What a wonderful world!"'
+```
+
+Escape sequences consist of a backspace(`\`) and a trailing character. Some characters produce different, special character other than escaped ones. Below is a list of possible operations with escaped sequence; note that everything is case-sensitive.
+* `\b`: A backspace is produced. (U+08)
+* `\f`: A form feed is produced. (U+0C)
+* `\n`: A newline is produced. (U+0A)
+* `\r`: A carriage return is produced. (U+0D)
+* `\t`: A tab is produced. (U+09)
+* `\uxxxx`: A specified unicode char is produced. The value provided should be 4 digits of hexademicals.
+* `\Uxxxxxx`: A specified unicode char is produced. The value provided should be 6 digits of hexademicals.
+  Characters that go outside of unicode definition (above 10FFFF) will throw a compilation error.
+* `\` + line breaks: A backspace immediately followed by line breaks are skipped; it essentially does not exist. For example, the code below produces `JohnDoe`.
+
+  ```
+  John\
+  Doe
+  ```
+* In any other cases, the trailing character is returned. The character is considered as a part of value or name rather than functional characters.
+  ```
+  [\]]  // An array with one element with value of "]"
+  10\(Ten\) apples  // 10(Ten) apples
+  Escaping \\ itself  // Escaping \ itself
+  \// Escaping comments?  // // Escaping comments?
+  ```
+
+Escape sequences can be applied not just in values, but property keys, names and operation terms as well. Virtually it is applicable every places where a literal value is involved.
 
 ## Named Collections
 
+Enough talking about boring JSON derivative syntax, let's talk about the actual new part.
 
+Collections (Object, List and Operation) can have a name associated with them. A name means just a string value attached; snipped below shows examples of named collections.
+
+```
+MyObject {
+  P1: Property 1
+}
+MyList [
+  Element 1
+]
+MyOperation (
+  "Term 1"
+)
+```
+
+Names cannot have spaces between - they must consist of 'one word'. This is similar to restriction of operation's.
+
+Using an empty value as named collection is equivalent to not specifying the name.
+
+```
+// Two collections are identical to eachother
+{}
+"" {}
+```
+
+Named unary operations are not subjected to collapsing.
+
+```
+f(x)  // f [x]
+```
+
+**Please note that you cannot insert line break between name and collection.** As line breaks have syntactic meaning in Among, inserting lines will create a value and an unnamed collection.
+
+```
+// Do NOT write something like this
+name
+{
+
+}
+```
 
 # Root
