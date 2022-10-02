@@ -109,7 +109,7 @@ Operations have multiple differences compared to lists:
   (A, B)  // [A, B]
   ```
 
-Operations are certainly a strange one. You might wonder why they are even called operations. If they are just an alternative syntax for lists, why not use lists? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called Operators and Keywords. It's so complicated that we decided to made an entire page for them. If you are reading this first time, don't worry. It'll show up again later.
+Operations are certainly a strange one. You might wonder why they are even called operations. If they are just an alternative syntax for lists, why not use lists? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called [[Operators and Keywords]]. It's so complicated that we decided to made an entire page for them. If you are reading this first time, don't worry. It'll show up again later.
 
 ## Primitives
 
@@ -276,4 +276,5 @@ Separation between each value is unnecessary. Go nuts I guess.
 Along with values, root can have **top-level statements**. Types of top hevel statements include:
 * Macro Definition.
 * Operator/Keyword Definition.
-* `use` Statement.
+* `undef` statement.
+* `use` statement.
