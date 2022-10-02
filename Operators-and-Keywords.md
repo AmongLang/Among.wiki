@@ -1,6 +1,6 @@
 Operators and Keywords are special notations only available inside Operations.  Although it's niche, it provides powerful tool for expressing code-like structure of the data.
 
-Buckle up, it's going to get a bit... "programmatic".
+Buckle up. It's going to get a bit 'programmatic'.
 
 # What's Operator?
 
