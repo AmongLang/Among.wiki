@@ -1,4 +1,4 @@
-Macro is a replacement-based mapping that transforms a set of data input to certain value. Using macro can benefit users by improving code readability, eliminating redundant declarations and encapsulating structural elements to minimum.
+Macro is a replacement-based mapping that transforms a set of data input to a certain value. Using macro can benefit users by improving code readability, eliminating redundant declarations and encapsulating structural elements.
 
 # Defining Macro
 
@@ -8,9 +8,9 @@ You can define a macro using top level statement `macro`.
 macro myMacro: My Macro!
 ```
 
-Macro statement is consist of three parts - `macro` keyword to start the statement, a **signature**(name), and a **value**. `:` is used to divide signature from value.
+A macro statement consists of three parts - `macro` keyword to start the statement, a **signature**(name), and a **value**. `:` is used to divide signature from value.
 
-Similar to the name of named collections, the name of the macro must consist of one word.
+Similar to the name of named collections, the name of the macro must be one word.
 
 After defining the macro, you can use the macro by simply typing data identical to the signature.
 
@@ -28,7 +28,7 @@ Upon reading, it will be automatically transformed into the code below.
 }
 ```
 
-Macro signature can have type specified along with the name. Doing so changes target for the macro to replace; see the example below.
+Macro signature can have a type specified after the name. Each type represents type of the value macro targets.
 
 ```
 macro myMacro: My Primitive Macro!
@@ -37,7 +37,7 @@ macro myMacro[]: My List Macro!
 macro myMacro(): My Operation Macro!
 ```
 
-Each type of macro is used like example below.
+Each type of macro is used as below.
 
 ```
 {
@@ -48,7 +48,7 @@ Each type of macro is used like example below.
 }
 ```
 
-If a value or name is declared using quotation marks (`"` or `'`), it is excluded from macro search.
+If a value or name is quoted, it is excluded from macros.
 
 ```
 {
@@ -57,7 +57,7 @@ If a value or name is declared using quotation marks (`"` or `'`), it is exclude
 }
 ```
 
-Macro can be used inside other macro. Make sure the macro to be used is already defined.
+Macro can be used inside other macro. Make sure the former is defined before the latter.
 
 ```
 macro m1: Macro
@@ -65,6 +65,7 @@ macro m2: Nested Macro [ m1 ]  // Nested Macro [ Macro ]
 ```
 
 This doesn't mean macros can reference themselves.
+
 ```
 macro nope: [ nope ]
 [ nope ]  // [ [ nope ] ]
@@ -101,7 +102,7 @@ macro m(p): [
 * `$p` is a valid parameter reference.
 * `\$p` doesn't start with `$`, so it's not a parameter reference.
 * `$\p` both start with `$` and have literal value of `p`, so it is a valid parameter reference.
-* Although it start with `$`, quoted values are exception to parameter refernce; `"$p"` is a literal value of `$p`.
+* Although it starts with `$`, quoted values are exception to parameter refernce; `"$p"` is a literal value of `$p`.
 * `$"p"` is a really confusing way of writing literal value of `$\"p\"`.
 * `$missing` is a parameter reference, but since it's not mapped to any parameter, it is treated as a literal value of `$missing`.
 
@@ -128,9 +129,10 @@ Names of named collection can be a target for replacement. For collection names,
 macro obj(name): $name {}
 
 obj(ABC)  // ABC {}
+obj({})  // Error!
 ```
 
-Only one thing is not supported - that is, targeting property key as parameter reference. It might be implemented later, with possible expansion of macro functionality. But as of now, it is not possible to target and replace property keys.
+Only one thing is not supported - targeting property key as parameter reference. It might be implemented later, with possible expansion of macro functionality. But as of now, it is not possible to target and replace property keys.
 
 ```
 macro m(key): { $key: Value }
@@ -139,7 +141,7 @@ m(K)  // { $key: Value }
 
 ## Optional Parameter
 
-Optional parameter defines a fallback option for unspecified parameter. Normally, when the value is unspecified, it will produce an error.
+An optional parameter defines a fallback option for unspecified parameter. Normally, when one of more parameter is unspecified, it produces an error.
 
 ```
 macro word(name, singular = true): Word {
@@ -149,13 +151,13 @@ macro word(name, singular = true): Word {
 
 word(hat)  // singular = true
 word(shirt)  // singular = true
-word(pants, false)  // singular = true
-word(shoes, false)  // singular = true
+word(pants, false)  // singular = false
+word(shoes, false)  // singular = false
 ```
 
 ## Parameter Rules
 
-All the examples for macro parameter has been using Operations, but it does not mean parameter is only available to Operations.
+All the examples for macro parameter has been using Operations, but it does not mean parameter is only available for Operation macros.
 
 You can also use Objects or Lists to provide parameter to their respective type of macros. But, due to the difference between Objects and Lists, they have different rules around how does the parameter gets passed, what is valid and what is not, etc.
 
@@ -186,7 +188,7 @@ You can also use Objects or Lists to provide parameter to their respective type 
 
 ## Macro Overloading?
 
-As mentioned above, macro signature consist of name and type. It means it is impossible to "overload" the macro - one signature cannot have two or more macros associated.
+It is impossible to "overload" the macro; one signature cannot have two or more macros associated. Macro is considered equal if they have identical signature: which is just a name and a type.
 
 # Re-defining and Un-defining
 
