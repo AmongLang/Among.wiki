@@ -1,10 +1,10 @@
 The syntax for basic data types in Among is similar to that of JSON. In fact, not only being similar, Among is syntactic superset of JSON: any valid JSON script describes identical data as Among script.
 
-I do not expect anyone reading this to be entirely unacquainted on JSON, so this documentation will only be briefly touching on the core idea.
+I do not expect anyone reading this to be entirely unacquainted on JSON, so this documentation will only briefly touch on the core idea.
 
 # Among Values
 
-Values in Among are consist of 4 types:
+Values in Among consist of 4 types:
 
 * Object,
 * List,
@@ -13,7 +13,7 @@ Values in Among are consist of 4 types:
 
 ## Objects
 
-Objects are block of data denoted with curly braces (`{}`). It describes an unordered, unique set of strings(called keys) each mapped to a value. A key-value pair is called property.
+An Object is a block of data denoted with curly braces (`{}`). It describes an unordered, unique set of strings(called keys) each mapped to a value. A key-value pair is called a property.
 
 ```
 {
@@ -22,7 +22,7 @@ Objects are block of data denoted with curly braces (`{}`). It describes an unor
 }
 ```
 
-`:` is used to separate key and value. Line breaks are used to separate each properties. Alternatively, you can use `,` between properties.
+`:` is used to separate key and value. Line breaks are used to separate each property. Alternatively, you can use `,` between properties.
 
 ```
 { Name: John Doe, Age: 42 }
@@ -40,7 +40,7 @@ Of course, using both is also allowed.
 
 ## Lists
 
-Lists are block of data denoted with brackets (`[]`). It describes an ordered sequence of values. Each value is called an element.
+A List is a block of data denoted with brackets (`[]`). It describes an ordered sequence of values. Each value is called an element.
 
 ```
 [
@@ -49,7 +49,7 @@ Lists are block of data denoted with brackets (`[]`). It describes an ordered se
 ]
 ```
 
-Like in Objects, the elements can be divided with either line breaks or `,`.
+Like in Objects, the elements can be divided by either line breaks or `,`.
 
 ```
 [
@@ -62,7 +62,7 @@ Like in Objects, the elements can be divided with either line breaks or `,`.
 
 ## Operations
 
-Operations are an alternative syntax for describing Lists. It shares the same property with List - they both describe an ordered list of values. Each value in Operation is called a term, as opposed to elements in List.
+An Operation is an alternative syntax for describing Lists. It shares the same property with List - they both describe an ordered list of values. Each value in Operation is called a term, as opposed to elements in List.
 
 Operations are denoted using parenthesis (`()`).
 
@@ -73,13 +73,13 @@ Operations are denoted using parenthesis (`()`).
 )
 ```
 
-As mentioned, Operations are just an *alternative syntax* for List. All Operations are converted into Lists during compilation, and have no differences afterwards.
+As mentioned, Operation is just an _alternative syntax_ for List. All Operations are converted into Lists during compile process, and have no differences afterwards.
 
-It means a majority of Operations can be written using List. For example, the data above is identical to that of the first example of List.
+It means a majority of Operations can be written using List. For example, the data above is identical to that of the first example for List.
 
 Operations have multiple differences compared to lists:
-* Each term in operation must be separated using `,`. Line breaks do not count.
-* Each term's string value must consist of one word; in List, you can write this,
+* Each term in operation must be separated by `,`. Line breaks do not count.
+* Each term's string value must be one word; in List, you can write this,
   ```
   [ John Doe ]
   ```
@@ -109,7 +109,7 @@ Operations have multiple differences compared to lists:
   (A, B)  // [A, B]
   ```
 
-Operations are certainly a strange one. You might wonder why they are even called operations. If they are just an alternative syntax for lists, why not use lists? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called [[Operators and Keywords]]. It's so complicated that we decided to made an entire page for them. If you are reading this first time, don't worry. It'll show up again later.
+Operation is certainly a strange one. You might wonder why it is even called operations. If it's just an alternative syntax for list, why not use list? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called [[Operators and Keywords]]. It's so complicated that there's an entire chapter explaining them. If you are reading this first time, don't worry. It'll show up later.
 
 ## Primitives
 
@@ -144,16 +144,16 @@ And I think to myself\, \"What a wonderful world!\"
 'And I think to myself, "What a wonderful world!"'
 ```
 
-Escape sequences consist of a backspace(`\`) and a trailing character. Some characters produce different, special character other than escaped ones. Below is a list of possible operations with escaped sequence; note that everything is case-sensitive.
+An escape sequence consist of a backspace(`\`) and trailing characters. Some characters produce different, special character other than escaped ones. Below is a list of possible operations with escaped sequence; note that everything is case-sensitive.
 * `\b`: A backspace is produced. (U+08)
 * `\f`: A form feed is produced. (U+0C)
 * `\n`: A newline is produced. (U+0A)
 * `\r`: A carriage return is produced. (U+0D)
 * `\t`: A tab is produced. (U+09)
-* `\uxxxx`: A specified unicode char is produced. The value provided should be 4 digits of hexademicals.
-* `\Uxxxxxx`: A specified unicode char is produced. The value provided should be 6 digits of hexademicals.
+* `\uxxxx`: A specified unicode char is produced. The value provided should be 4 digits of hexadecimals.
+* `\Uxxxxxx`: A specified unicode char is produced. The value provided should be 6 digits of hexadecimals.
   Characters that go outside of unicode definition (above 10FFFF) will throw a compilation error.
-* `\` + line breaks: A backspace immediately followed by line breaks are skipped; it essentially does not exist. For example, the code below produces `JohnDoe`.
+* `\` + line break: A backspace immediately followed by line break is skipped entirely; it essentially does not exist. For example, the code below produces `JohnDoe`.
 
   ```
   John\
@@ -167,13 +167,13 @@ Escape sequences consist of a backspace(`\`) and a trailing character. Some char
   \// Escaping comments?  // // Escaping comments?
   ```
 
-Escape sequences can be applied not just in values, but property keys, names and operation terms as well. Virtually it is applicable every places where a literal value is involved.
+Escape sequences can be applied not just in values, but in property keys, names and operation terms as well. Virtually it is applicable in every places where a literal value is involved.
 
 ## Named Collections
 
 Enough talking about boring JSON derivative syntax, let's talk about the actual new part.
 
-Collections (Object, List and Operation) can have a name associated with them. A name means just a string value attached; snipped below shows examples of named collections.
+Collections (Object, List and Operation) can have a name associated with them. A name means just a string value; snippet below shows examples of named collections.
 
 ```
 MyObject {
@@ -187,7 +187,7 @@ MyOperation (
 )
 ```
 
-Names cannot have spaces between - they must consist of 'one word'. This is similar to restriction of operation's.
+Names cannot contain whitespaces - they must be one word. This is similar to the restriction of operation's.
 
 Using an empty value as named collection is equivalent to not specifying the name.
 
@@ -254,7 +254,7 @@ The comment gets closed in this line */
 
 # Root
 
-Root is a starting point of all Among source file. It can have one or more values.
+Root is a starting point of all Among source file. It can have any amount of values.
 
 ```
 {
@@ -265,7 +265,7 @@ Alphabets [ A, B, C, D, E ]
 "The G is silent."
 ```
 
-If primitive is defined in root, it must be denoted with quotation marks (`"` or `'`). This is to avoid possible inconsistency or ambiguity.
+If a primitive is defined in root, it must be quoted. This is to avoid possible inconsistency or ambiguity.
 
 Separation between each value is unnecessary. Go nuts I guess.
 
@@ -273,7 +273,7 @@ Separation between each value is unnecessary. Go nuts I guess.
 {Name:John Doe,Age:42}Alphabets[A,B,C,D,E]"The G is silent."
 ```
 
-Along with values, root can have **top-level statements**. Types of top hevel statements include:
+Along with values, a root can have **top-level statements**. Types of top level statements include:
 * Macro Definition.
 * Operator/Keyword Definition.
 * `undef` statement.
