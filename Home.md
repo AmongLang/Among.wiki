@@ -1,4 +1,4 @@
-Welcome to Among Documentation! This page explains all features of Among data expression format, as well as the library written in Java.
+Welcome to Among Documentation! This page explains all the features of Among data expression format, as well as the library written in Java.
 
 # The Language Manual
 1. Basic Data Types
