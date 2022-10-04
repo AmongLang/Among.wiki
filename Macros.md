@@ -76,7 +76,7 @@ macro nope: [ nope ]
 Not just being simple replacement, macro can accept value inputs and incorporate them into the output value. Value input for macro is called a **parameter**.
 
 ```
-macro macroWithParameter(param): [ Macro, $param ]
+macro macroWithParameter(param): [ Macro, param ]
 
 {
   M1: macroWithParameter(1)  // [ Macro, 1 ]
@@ -84,27 +84,19 @@ macro macroWithParameter(param): [ Macro, $param ]
 }
 ```
 
-Parameter reference inside macro value is done with prefix `$`. Example below shows some possible interactions with the prefix.
+Primitive value identical to parameter name is considered a reference to the parameter. Quoted primitives are an exception; they cannot be parameter references.
 
 ```
 macro m(p): [
   p
-  $p
-  \$p
-  $\p
-  "$p"
-  $"p"
-  $missing
+  \p
+  "p"
 ]
 ```
 
-* `p` is a literal value of `p`.
-* `$p` is a valid parameter reference.
-* `\$p` doesn't start with `$`, so it's not a parameter reference.
-* `$\p` both start with `$` and have literal value of `p`, so it is a valid parameter reference.
-* Although it starts with `$`, quoted values are exception to parameter refernce; `"$p"` is a literal value of `$p`.
-* `$"p"` is a really confusing way of writing literal value of `$\"p\"`.
-* `$missing` is a parameter reference, but since it's not mapped to any parameter, it is treated as a literal value of `$missing`.
+* `p` is a valid parameter reference.
+* `\p` is also a valid parameter reference.
+* `"p"` is a literal value of `$p`.
 
 Using the macro will yield these results.
 
@@ -112,13 +104,9 @@ Using the macro will yield these results.
 m(Hello)
 /*
 [
+  Hello
+  Hello
   p
-  Hello
-  $p
-  Hello
-  $p
-  $"p"
-  $missing
 ]
 */
 ```
@@ -126,7 +114,7 @@ m(Hello)
 Names of named collection can be a target for replacement. For collection names, a primitive value is expected. Same rules apply for referencing parameters.
 
 ```
-macro obj(name): $name {}
+macro obj(name): name {}
 
 obj(ABC)  // ABC {}
 obj({})  // Error!
@@ -135,8 +123,8 @@ obj({})  // Error!
 Only one thing is not supported - targeting property key as parameter reference. It might be implemented later, with possible expansion of macro functionality. But as of now, it is not possible to target and replace property keys.
 
 ```
-macro m(key): { $key: Value }
-m(K)  // { $key: Value }
+macro m(key): { key: Value }
+m(K)  // { key: Value }
 ```
 
 ## Optional Parameter
@@ -145,8 +133,8 @@ An optional parameter defines a fallback option for unspecified parameter. Norma
 
 ```
 macro word(name, singular = true): Word {
-  Name: $name
-  Singular: $singular
+  Name: name
+  Singular: singular
 }
 
 word(hat)  // singular = true
@@ -164,7 +152,7 @@ You can also use Objects or Lists to provide parameter to their respective type 
 * For Objects, parameters are passed by name; like the example below.
 
   ```
-  macro m{a, b, c}: Macro [$a, $b, $c]
+  macro m{a, b, c}: Macro [a, b, c]
   m{
     a: A
     b: B
@@ -176,7 +164,7 @@ You can also use Objects or Lists to provide parameter to their respective type 
 * For Lists (and Operations), parameters are passed by index; like the example below.
 
   ```
-  macro m[a, b, c]: Macro [$a, $b, $c]
+  macro m[a, b, c]: Macro [a, b, c]
   m[A, B, C]  // First element gets passed to first parameter, second one goes to second parameter, and so on
   ```
 
@@ -197,7 +185,7 @@ If a macro is defined with the same signature as previously defined one, the new
 Removing the macro definition can be done by `undef` statement.
 
 ```
-macro m(a): Macro [ $a ]
+macro m(a): Macro [ a ]
 m(a)  // Macro [ a ]
 undef macro m()
 m(a)  // m [ a ]
