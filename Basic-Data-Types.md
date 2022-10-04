@@ -120,7 +120,7 @@ John Doe
 42
 ```
 
-Alternatively, primitives can be wrapped with either double or single quotation marks (`"` or `'`). Regardless of the usage of quotes, the values are the same.
+Alternatively, primitives can be "quoted" -  wrapped inside either double or single quotation marks (`"` or `'`). Regardless of the usage of quotes, the values are the same.
 
 ```
 // Three primitives below are all equal
@@ -189,7 +189,7 @@ MyOperation (
 
 Names can either be quoted or not. If not quoted, it's read in a way similar to primitive values. But instead of line breaks, it stops at the start of the collection.
 
-Note that named collections inside operation should have one-word names, due to the way values are read in operations
+Note that named collections inside operation should have one-word names, due to the way values are read in operations.
 
 ```
 ( my object {} )  // Error!
@@ -209,10 +209,11 @@ Using an empty value as named collection is equivalent to not specifying the nam
 "" {}
 ```
 
-Named unary operations are not subjected to collapsing.
+Named unary operations are not subjected to collapsing. This exception also applies to named operations with empty name (`""`).
 
 ```
 f(x)  // f [x]
+"" (x)  // [x]
 ```
 
 **Please note that you cannot insert line break between name and collection.** As line breaks have syntactic meaning in Among, inserting lines will create a value and an unnamed collection.
