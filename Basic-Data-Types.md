@@ -173,7 +173,7 @@ Escape sequences can be applied not just in values, but in property keys, names 
 
 Enough talking about boring JSON derivative syntax, let's talk about the actual new part.
 
-Collections (Object, List and Operation) can have a name associated with them. A name means just a string value; snippet below shows examples of named collections.
+Collections (Object, List and Operation) can have a name associated with them. A name means just a primitive value; snippet below shows examples of named collections.
 
 ```
 MyObject {
@@ -187,7 +187,19 @@ MyOperation (
 )
 ```
 
-Names cannot contain whitespaces - they must be one word. This is similar to the restriction of operation's.
+Names can either be quoted or not. If not quoted, it's read in a way similar to primitive values. But instead of line breaks, it stops at the start of the collection.
+
+Note that named collections inside operation should have one-word names, due to the way values are read in operations
+
+```
+( my object {} )  // Error!
+```
+
+The correct way to write the example above is this.
+
+```
+( "my object" {} )
+```
 
 Using an empty value as named collection is equivalent to not specifying the name.
 
@@ -206,10 +218,24 @@ f(x)  // f [x]
 **Please note that you cannot insert line break between name and collection.** As line breaks have syntactic meaning in Among, inserting lines will create a value and an unnamed collection.
 
 ```
-// Do NOT write something like this
-name
-{
+// Be careful when writing something like this
+name  // This is a value
+{  // This is an unnamed object
 
+}
+```
+
+## Collection Inside Collection
+
+So far, all the examples had at most one object at a time. But you can do more than just writing some values inside a collection.
+
+Objects, Lists and Operations can be nested inside them.
+
+```
+{
+  Nested Object: {
+    Nested Property: Value
+  }
 }
 ```
 
