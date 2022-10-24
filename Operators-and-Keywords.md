@@ -359,7 +359,7 @@ If a non-number character is connected to number, or a whitespace is inserted in
 Among provides a standard set of operators that cover basic use cases. It is strongly recommended to use this, or similar set of operators based on this set, while expressing mathematical or code-like syntax tree.
 
 ```
-use among/default_operators
+use default_operators
 
 ( a^2 = b^2 + c^2 )
 ( !x.isPrime() && y != 10 * z )
