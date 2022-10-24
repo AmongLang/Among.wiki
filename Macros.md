@@ -120,7 +120,7 @@ obj(ABC)  // ABC {}
 obj({})  // Error!
 ```
 
-Only one thing is not supported - targeting property key as parameter reference. It might be implemented later, with possible expansion of macro functionality. But as of now, it is not possible to target and replace property keys.
+Targeting property key as parameter reference is **not** supported. It might be implemented later, with possible expansion of macro functionality. But as of now, it is not possible to target and replace property keys.
 
 ```
 macro m(key): { key: Value }
@@ -174,13 +174,58 @@ You can also use Objects or Lists to provide parameter to their respective type 
   macro m[a=default, b]: Error!
   ```
 
-## Macro Overloading?
+## Macro Overloading
 
-It is impossible to "overload" the macro; one signature cannot have two or more macros associated. Macro is considered equal if they have identical signature: which is just a name and a type.
+Macros can be "overloaded" based on parameters. Each macro type has distinct rule for overloading.
 
-# Re-defining and Un-defining
+* For constant macros, since it lacks parameter, it is impossible to overload it. Attempting to re-define the macro with identical signature will overwrite preexisting macro and produce a warning.
 
-If a macro is defined with the same signature as previously defined one, the newly defined one will overwrite the other.
+  ```
+  macro m: m1
+  macro m: m2 // << Warning
+  ```
+* For object macros, overloading is done by number of matching parameters; meaning whenever an object matches macro signature, the macro containing the most match is applied.
+  If there are two or more matches, it will produce an error. If none of the macros match the parameter, it will produce an error.
+
+  ```
+  macro m{a} : m1
+  macro m{b} : m2
+
+  m{a:1} // m1
+  m{b:2} // m2
+  // m{c:3} // Error!
+  // m{a:1, b:2} // Error!
+
+  macro m{a, b} : m3
+
+  m{a:1, b:2} // m3
+  ```
+
+  Macro is overwritten when parameter of the new macro exactly matches the preexisting macro, ignoring default values.
+  ```
+  macro m{a} : m1
+  macro m{a} : m2  // overwrites
+  macro m{a = default} : m3  // overwrites
+  ```
+* For list/operation macros, similar to object macros, overloading is done by number of matching parameters.
+  If there are two or more matches, it will produce an error. If none of the macros match the parameter, it will produce an error.
+  ```
+  macro m[a]: m1
+  macro m[a, b]: m2
+
+  m[1]  // m1
+  m[1, 2]  // m2
+  m[1, 2, unused]  // m2
+  ```
+
+  Macro is overwritten when number of both required/optional parameter matches the preexisting macro.
+  ```
+  macro m[a, b = default]: m1
+  macro m[c, d = default]: m2  // overwrites
+  macro m[e, f]: m3  // does not overwrite
+  ```
+
+# Un-defining
 
 Removing the macro definition can be done by `undef` statement.
 
