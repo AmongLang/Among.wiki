@@ -120,7 +120,7 @@ John Doe
 42
 ```
 
-Alternatively, primitives can be "quoted" -  wrapped inside either double or single quotation marks (`"` or `'`). Regardless of the usage of quotes, the values are the same.
+Alternatively, primitives can be "quoted" - wrapped inside either double or single quotation marks (`"` or `'`). Quoted or unquoted, it represents the same value.
 
 ```
 // Three primitives below are all equal
@@ -173,7 +173,7 @@ Escape sequences can be applied not just in values, but in property keys, names 
 
 Enough talking about boring JSON derivative syntax, let's talk about the actual new part.
 
-Collections (Object, List and Operation) can have a name associated with them. A name means just a primitive value; snippet below shows examples of named collections.
+Collections (Object, List and Operation) can have a name associated with them. A name is specified just before the collection. Snippet below shows examples of named collections.
 
 ```
 MyObject {
@@ -289,19 +289,30 @@ Root is a starting point of all Among source file. It can have any amount of val
   Age: 42
 }
 Alphabets [ A, B, C, D, E ]
-"The G is silent."
+The G is silent.
 ```
 
-If a primitive is defined in root, it must be quoted. This is to avoid possible inconsistency or ambiguity.
-
-Separation between each value is unnecessary. Go nuts I guess.
+Separation between each value can be done with either line breaks or a comma(,).
 
 ```
-{Name:John Doe,Age:42}Alphabets[A,B,C,D,E]"The G is silent."
+{ Name: John Doe, Age: 42 }, Alphabets [ A, B, C, D, E ], The G is silent.
+
+{ Name: John Doe, Age: 42 },
+Alphabets [ A, B, C, D, E ],
+The G is silent.
 ```
 
-Along with values, a root can have **top-level statements**. Types of top level statements include:
-* Macro Definition.
-* Operator/Keyword Definition.
+Or you can skip separation completely and make an among lasagna. Go nuts I guess.
+
+```
+{Name:John Doe,Age:42}Alphabets[A,B,C,D,E]The G is silent.
+```
+
+Along with values, a root can have **top-level statements**. Top level statements do not get parsed into objects, instead they perform a specific action, like registering a macro or importing external definitions.
+Top level statements are identified by their starting word. Types of top level statements include:
+* `macro`/`fn`: Macro definition.
+* `operator`/`keyword`: Operator/Keyword definition.
 * `undef` statement.
 * `use` statement.
+
+In contrast to values, each statement must be separated from other statements/values by line breaks or a comma.
