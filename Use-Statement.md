@@ -143,13 +143,14 @@ use eval
 **Contents**
 ```
 use public default_operators
+
 /*
   Evalultes given expression into a value. If the parameter cannot be evaluated, an error is reported.
   This macro is capable of equality checks, arithmetic operations and bool operations.
 
   Note that the assignment operator (`=`) is considered an equality operator in this context.
 */
-macro eval(expr): Stub /* code-defined macro */
+macro eval(expr): /* code-defined macro */
 ```
 
 **Example**
@@ -175,3 +176,126 @@ use collection
 ```
 
 `collections` library provides tool for accessing and modifying Among collections.
+
+**Contents**
+```
+operator . as binary accessor(12): ""
+
+/*
+  Returns name of collection [self].
+*/
+fn name: /* code-defined macro */
+
+/*
+  Returns copy of collection [self], with name set to [name].
+*/
+fn named(name): /* code-defined macro */
+
+/*
+  Add [value] at the end of list/operation [self].
+*/
+fn add(value): /* code-defined macro */
+
+/*
+  If [self] is object, return copy of [self] with new property associated with key of primitive value [index] to value [value].
+  If [self] is list or operation, return copy of [self] with element at index [index] set to value [value]. If given index is out of range, an error is produced. [index] is expected to be an integer value.
+*/
+fn set(index, value): /* code-defined macro */
+
+/*
+  If [self] is object, return the property associated with key of primitive value [index]. If there is no property with given key, an error is produced.
+  If [self] is list or operation, return the element at index [index]. If given index is out of range for this collection, an error is produced. [index] is expected to be an integer value.
+*/
+fn get(index): /* code-defined macro */
+
+/*
+  If [self] is object, return the property associated with key of primitive value [index]. If there is no property with given key, [default] is returned.
+  If [self] is list or operation, return the element at index [index]. If given index is out of range for this collection, [default] is returned. [index] is expected to be an integer value.
+*/
+fn getOrDefault(index, default): /* code-defined macro */
+
+/*
+  If [self] is object, return copy of [self] with property associated with key of primitive value [index] removed. If there is no property with given key, [self] is returned.
+  If [self] is list or operation, return copy of [self] with element at [index] removed. As result, the returned list/operation will have one less elements than before. If given index is out of range for this collection, an error is produced. [index] is expected to be an integer value.
+*/
+fn remove(index): /* code-defined macro */
+
+/*
+  Return size of the collection [self].
+*/
+fn size: /* code-defined macro */
+
+/*
+  Return list of property keys in object [self].
+*/
+fn keys: /* code-defined macro */
+
+/*
+  Return list of property values in object [self].
+*/
+fn values: /* code-defined macro */
+
+/*
+  Return list of properties in object [self]. 
+*/
+fn properties: /* code-defined macro */
+
+/*
+  Return copy of list/operation [self] with elements from list/operation [other] added at the end.
+*/
+fn concat(other): /* code-defined macro */
+
+/*
+  Return copy of object[self] with properties from object [other] merged. If a property with same key is both present in [self] and [other], property in [self] will be kept.
+*/
+fn merge(other): /* code-defined macro */
+```
+
+**Example**
+```
+( [a, b, c].named(alphabets) )  // alphabets [a, b, c]
+( {x:1, y:1}.named(coords) )  // coords {x:1, y:2}
+
+( collection [a, b, c].name )  // collection
+
+( [a, b, c].size )  // 3
+( {x:1, y:2}.size )  // 2
+
+( {x:1, y:2}.keys )  // [x, y]
+( {x:1, y:2}.values )  // [1, 2]
+( {x:1, y:2}.properties )  // [[x, 1], [y, 2]]
+
+( [a, b, c].concat([d, e, f]) )  // [a, b, c, d, e, f]
+( {a:1, b:2, c:3}.merge({d:4, e:5, f:6, a:7}) )  // {a:1, b:2, c:3, d:4, e:5, f:6}
+
+( [a].get(0) )  // a
+( {x:1}.get(x) )  // 1
+( [a].getOrDefault(0, default) )  // a
+( [a].getOrDefault(1, default) )  // default
+( {x:1}.getOrDefault(x, default) )  // 1
+( {x:1}.getOrDefault(y, default) )  // default
+
+( [a].add(b).add(c) )  // [a, b, c]
+
+( {}.set(0, first).set(1, second) )  // {0:first, 1:second}
+( [a, b].set(0, first).set(1, second) )  // [first, second]
+
+( [a, b].remove(1) )  // [a]
+```
+
+## Format
+```
+use format
+```
+
+`format` library provides simple string formatting feature using macro system.
+
+**Contents**
+```
+operator % as binary(0.5): format
+
+/*
+  
+*/
+macro format(format, argument): /* code-defined macro */
+```
