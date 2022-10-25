@@ -295,7 +295,60 @@ use format
 operator % as binary(0.5): format
 
 /*
+  Apply format to template [format] with [argument].
+
+  When format is called, the first occurrence of `{}` will be replaced with [argument].
+
+    ex) format("{} chickens", 12)  // "12 chickens"
   
+  Supplying multiple arguments is possible by passing list/operation to [argument].
+  If done so, each `{}` in [format] will be consecutively applied.
+
+    ex) format("{} chickens, {} cows", [12, 8])  // "12 chickens, 8 cows"
+
+  Oversupplied arguments do nothing. If `{}` is encountered after all arguments have been used, it is not replaced.
+
+    ex) format("{} chickens", [12, 8])  // "12 chickens"
+    ex) format("{} chickens, {} cows, {} sheep", [12, 8])  // "12 chickens, 8 cows, {} sheep"
+
+  Alternatively, you may specify argument index inside `{}`. Index starts from 0, obviously.
+  Invalid index, or index outside argument range is not replaced.
+
+    ex) format("{1} chickens, {2} cows", [0, 10, 20])  // "10 chickens, 20 cows"
+
+  Format macro can also receive object as argument. If done so, `{}` will not be replaced automatically. Instead a property key should be specified inside `{}`.
+  Nonexistent property key is not replaced.
+
+    ex) format("{chicken} chickens, {cow} cows, {sheep} sheep", {chicken:12, cow:8, sheep:2})  // "12 chickens, 8 cows, 2 sheep"
+
+  `{{}}` can be used to write `{}`.
+
+    ex) format("{{}}")  // "{}"
+
+  Using `}` as a part of index is possible with escape sequences. But since the `\` is read after Among's own escape sequence have been applied, the backslash should be written as `\\``.
+
+    ex) format("{\\}}", { "}": 1 })  // "1"
+
+  Using `\` as a part of index is also possible, although it's kind of, uh, yeah.
+
+    ex) format("{\\\\}", { \\: 1 })  // "1"
 */
-macro format(format, argument): /* code-defined macro */
+macro format(format, argument = []): /* code-defined macro */
+```
+
+**Example**
+```
+( "x:{}, y:{}" % [1, 2] )  // x:1, y:2
+( "x:{0}, y:{1}, xy:{0}{1}" % [1, 2] )  // x:1, y:2, xy:12
+( "x:{x}, y:{y}" % {x:1, y:2} )  // x:1, y:2
+
+// Same thing can be written with plain macro call too
+format( "x:{}, y:{}", [1, 2] )
+format( "x:{0}, y:{1}, xy:{0}{1}", [1, 2] )
+format( "x:{x}, y:{y}", {x:1, y:2} )
+
+( ( "{{}}{{}}" ) % sus )  // "{}{}"
+
+( "{} {} {}" % a )  // "a {} {}"
+( "{0} {} {0} {}" % a )  // "a a a {}"
 ```
