@@ -4,7 +4,7 @@ Buckle up. It's going to get a bit 'programmatic'.
 
 # What's Operator?
 
-An Operator is a symbol denoting some kind of operation: like `+` to addition, `-` to subtraction and so on. A Keyword means similar thing in this context, but it's a whole word rather than a symbol (like `not`, `and` etc.). Both operators and keywords become generic 'operations' after being fully parsed("tokenized", to be exact), and have no meaningful differences afterwards.
+An Operator is a symbol denoting some kind of operation: like `+` to addition, `-` to subtraction and so on. A Keyword means similar thing in this context, but it's a whole word rather than a symbol (like `not`, `and` etc.). Both operators and keywords become generic 'operations' after being fully parsed(_tokenized_, to be exact), and have no meaningful differences afterwards.
 
 # Defining Operator
 
