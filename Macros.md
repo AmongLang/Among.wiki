@@ -57,6 +57,14 @@ If a value or name is quoted, it is excluded from macros.
 }
 ```
 
+Macros are effective after they have been declared. As such, values before declaration is not affected by the macro.
+
+```
+myMacro  // myMacro
+macro myMacro: My Macro!
+myMacro  // My Macro!
+```
+
 Macro can be used inside other macro. Make sure the former is defined before the latter.
 
 ```
