@@ -64,11 +64,11 @@ Like in Objects, the elements can be divided by either line breaks or `,`.
 
 An Operation is an alternative syntax for describing Lists. It shares the same property with List - they both describe an ordered list of values. Each value in Operation is called a term, as opposed to elements in List.
 
-Operations are denoted using parenthesis (`()`).
+Operations are denoted using parenthesis (`()`). Each term is divided by either line breaks or `,`.
 
 ```
 (
-  John,
+  John
   Doe
 )
 ```
@@ -78,7 +78,7 @@ As mentioned, Operation is just an _alternative syntax_ for List. All Operations
 It means a majority of Operations can be written using List. For example, the data above is identical to that of the first example for List.
 
 Operations have multiple differences compared to lists:
-* Each term in operation must be separated by `,`. Line breaks do not count.
+* Operations start with '(' and end with ')', obviously.
 * Each term's string value must be one word; in List, you can write this,
   ```
   [ John Doe ]
@@ -109,7 +109,7 @@ Operations have multiple differences compared to lists:
   (A, B)  // [A, B]
   ```
 
-Operation is certainly a strange one. You might wonder why it is even called operations. If it's just an alternative syntax for list, why not use list? Well, we didn't talked about key feature of Operations yet, which provides unique set of features that expands capability of general purpose data notation for Among language. It's called [[Operators and Keywords]]. It's so complicated that there's an entire chapter explaining them. If you are reading this first time, don't worry. It'll show up later.
+Operation is certainly a strange one. You might wonder why it is even called operations. If it's just an alternative syntax for list, why not use list? Well, we didn't talked about key feature of Operations yet, which is not present in common lists. It's called [[Operators and Keywords]]. It's kind of difficult to explain all of them in this paragraph, so there's an entire chapter for them. If you are reading this first time, don't worry. It'll show up later.
 
 ## Primitives
 
@@ -281,18 +281,18 @@ The comment gets closed in this line */
 
 # Root
 
-Root is a starting point of all Among source file. It can have any amount of values.
+Root is a starting point of all Among source file. A root can have any amount of values.
 
 ```
-{
+{  // First element
   Name: John Doe
   Age: 42
 }
-Alphabets [ A, B, C, D, E ]
-The G is silent.
+Alphabets [ A, B, C, D, E ]  // Second element
+The G is silent.  // Third element
 ```
 
-Separation between each value can be done with either line breaks or a comma(,).
+Separation between each value can be done with either line breaks or a comma(`,`).
 
 ```
 { Name: John Doe, Age: 42 }, Alphabets [ A, B, C, D, E ], The G is silent.
@@ -315,4 +315,4 @@ Top level statements are identified by their starting word. Types of top level s
 * `undef` statement.
 * `use` statement.
 
-In contrast to values, each statement must be separated from other statements/values by line breaks or a comma.
+In contrast to values, each statement **must** be separated from other statements/values by line breaks or a comma(`,`).
