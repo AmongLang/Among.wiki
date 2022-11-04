@@ -183,7 +183,7 @@ macro +(a, b): {
 // Will produce the result below
 {
   Operation: Addition
-  Parameters: [a, b]
+  Parameters: [1, 2]
 }
 ```
 
@@ -230,7 +230,7 @@ In this case, a normal standard not-psychopath human being will expect the code 
 ( a = (b = c) )
 ```
 
-These kind of behavior is called *right-associativity*, and assignment operators are called *right-associative operator*s. I am not aware of non-assignment operators that does have this kind of behavior.
+These kind of behavior is called *right-associativity*. Operators that behave this way, like assignment operators, are called *right-associative operator*s. I am not aware of non-assignment operators that have this kind of behavior.
 
 Anyways, Among supports both type of associativity.
 
@@ -243,7 +243,7 @@ operator + as left-associative binary  // 'left-associative' is redundant, binar
 
 # Accessor
 
-Some binary operators do not express an operation on its own. Instead they are a part of other operations. Okay this text doesn't help explaining at all. Forget it. Here is an example of access operation (`.`).
+Some binary operators do not express an operation on its own. Instead they are a part of other operations. Okay this text doesn't help explaining accessors at all. Forget it. Here is an example of access operation (`.`).
 
 ```
 operator . as binary
@@ -255,15 +255,15 @@ The easy answer for Among is parsing the code as such,
 . [ 1, toString [] ]
 ```
 
-which is undesirable. It does not represent the real operation ( `toString()` call for value `1` ) and there is no way to meaningfully utilize macros.
+which is kind of undesirable. It does not represent the real operation ( `toString()` call for value `1` ) and there is no way to meaningfully utilize macros.
 
-By flagging the `.` operator as `accessor`, the parser can distinguish access and calls from normal operations, and produce better representation accordingly.
+Accessors are special property for binary operators for expressing "call" style operations like above. By flagging the `.` operator as `accessor`, the parser can distinguish access and calls from normal operations, and produce better representation accordingly.
 ```
 operator . as binary accessor
 ( 1.toString() )  // .toString [ 1, [] ]
 ```
 
-Okay, this might be confusing at first. Here's a few more examples.
+Here's a few more examples using various other value types.
 ```
 // For primitive access, an unary operation with 'self' value is constructed.
 ( 1.access )  // .access [ 1 ]
@@ -293,7 +293,7 @@ operator . as binary accessor: ""  // you can use empty alias to completely remo
 
 ## Function Macros
 
-Yes, 'access operations' can be integrated with macros too. But it cannot be used with ordinary macros, due to its peculiar structure. Instead, a special type of macro can be used.
+Yes, 'access operations' can be integrated with macros too. But they cannot be used with ordinary macros, due to their peculiar structures. Instead, a special type of macro must be used.
 
 ```
 operator . as binary accessor
@@ -301,7 +301,7 @@ operator * as binary
 
 fn .sq(): ( self * self )
 
-( 1.sq() )
+( 1.sq() )  // * [ 1, 1 ]
 ```
 
 Like normal macros, other types of function macro is also possible.
@@ -318,7 +318,7 @@ fn .operFn(): Operation Function
 ( 1.operFn() )
 ```
 
-Regardless of the type, parameter `self` is always present and represents the value function is called from. Attempting to explicitly create `self` parameter will produce an error.
+Regardless of the type, parameter `self` is always present and represents the value function is called from. Attempting to declare `self` parameter will produce an error.
 ```
 fn func(self): ...  // Error!
 ```
@@ -340,7 +340,17 @@ Numbers in operators are parsed with special rules, in order to provide more int
 
 Numbers are either:
 * One or more number characters (0-9), written without whitespaces between.
+  ```
+  0
+  0123
+  69420
+  ```
 * One or more number characters (0-9), then a dot (.), followed by one or more number characters (0-9), all written without whitespaces between.
+  ```
+  0.0
+  1234.567
+  3.14159
+  ```
 
 If a number is identified, all operator characters and keyword characters inside number are ignored. For example, dot (.) in the number above will not produce access operation.
 
