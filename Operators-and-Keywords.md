@@ -101,7 +101,7 @@ keyword is as binary
 ( a !is b, a! is b )  // [!is [a, b], is [! [a], b]
 ```
 
-If an operator is a part of another operator, the longest one takes priority. This behavior is known as maximum munch rule. Same thing goes to keywords.
+If an operator is a part of another operator, the longest one takes priority. Same thing goes to keywords.
 
 ```
 operator - as binary
