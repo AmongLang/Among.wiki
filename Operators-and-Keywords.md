@@ -41,7 +41,7 @@ Keep in mind that Among doesn't know what these operations really mean; all it d
 
 ## Operation Types
 
-Operation Types define the way operator/keyword is used. There are cureently 3 types.
+Operation Types define the way operator/keyword is used. There are currently 3 types.
 * `binary` operators, also known as infix operators, require an input before the operator and another input after the operator.
 
   ```
@@ -78,7 +78,7 @@ Operation Types define the way operator/keyword is used. There are cureently 3 t
 
 ## How Operators get parsed
 
-As you expect, whitespaces between values and operators do not make diffference in result.
+As you expect, whitespaces between values and operators do not make difference in result.
 
 ```
 operator + as binary
@@ -123,7 +123,7 @@ operator ++ as prefix and postfix
 ( ++a, a++ )
 ```
 
-Note that, due to diffiulty in parsing (and possible ambiguity), defining both `binary` and `postfix` is not possible; attempting to do so will instead produce an error.
+Note that, due to difficulty in parsing (and possible ambiguity), defining both `binary` and `postfix` is not possible; attempting to do so will instead produce an error.
 
 # Operator Priority
 
@@ -195,7 +195,7 @@ define -- as prefix and postfix
 ( --a, a-- )  // [ -- [ a ], -- [ a ] ]
 ```
 
-It seems like this language sucks ass and the creators are retards. While such claim might be true, at least the problem above has a solution. You can provide **alias** to the operator.
+It seems like this language sucks ass and I am a sussy baka. While such claim might be true, at least the problem above has a solution. You can provide **alias** to the operator.
 
 Alias is an optional primitive value for operator. When specified, resulting operation of the operator will have its alias as operation name, as opposed to inheriting operator name directly.
 ```
